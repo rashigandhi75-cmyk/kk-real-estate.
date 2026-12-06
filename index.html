@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>K.K. REAL-ESTATE | Residential &amp; Real Estate Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0b0d',
+            charcoal: '#141418',
+            surface: '#1c1c22',
+            gold: {
+              300: '#f3d28a',
+              400: '#dfb15b',
+              500: '#c69339',
+              600: '#9e7022',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: rgba(223, 177, 91, 0.2);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f7de9c 0%, #d4a349 50%, #9e7022 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border {
+      border-color: rgba(212, 163, 73, 0.32);
+    }
+    .page-btn.active {
+      color: #0b0b0d;
+      background: linear-gradient(135deg, #f3d28a 0%, #c69339 100%);
+      font-weight: 700;
+    }
+    @media (min-width: 768px) {
+      .page-btn.active {
+        color: #f3d28a;
+        background: transparent;
+        border-bottom: 2px solid #dfb15b;
+        border-radius: 0;
+        padding-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-gold-500 selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <div class="bg-charcoal border-b gold-border text-[11px] sm:text-xs text-gold-300/90 py-2 px-3 sm:px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1.5">
+      <span>Shree Ganeshay Namah</span>
+      <span class="hidden lg:inline text-gray-400">G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan, Surat - 395 009</span>
+      <span>Jay Modheshvari Maa</span>
+    </div>
+  </div>
+
+  <!-- Header & Single Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-[76px] py-2 flex items-center justify-between gap-3">
+      <!-- HEADER LOGO BLOCK START -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button type="button" onclick="showPage('home')" class="flex items-center gap-2.5 sm:gap-3 text-left min-w-0">
+          <div class="w-14 h-12 sm:w-16 sm:h-14 rounded-xl overflow-hidden border border-gold-400/75 bg-black flex items-center justify-center shrink-0 p-1">
+            <img id="siteLogoImg" src="logo.jpg" alt="K.K. Real-Estate Logo"
+                 onload="document.getElementById('logoStatusNote').textContent=''; document.getElementById('logoFallback').classList.add('hidden'); this.style.display='block';"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden'); document.getElementById('logoStatusNote').textContent='logo.jpg not found next to index.html';"
+                 class="w-full h-full object-contain" />
+            <span id="logoFallback" class="hidden font-display font-bold text-xs gold-gradient-text">K.K</span>
+          </div>
+          <div class="truncate">
+            <span class="font-display font-bold tracking-wider text-sm sm:text-xl gold-gradient-text block leading-tight truncate">
+              K.K. REAL-ESTATE
+            </span>
+            <span class="text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-gray-400 block truncate">
+              Foundations For A Better Tomorrow
+            </span>
+            <span id="logoStatusNote" class="text-[10px] text-amber-300 block truncate"></span>
+          </div>
+        </button>
+      </div>
+      <!-- HEADER LOGO BLOCK END -->
+
+      <!-- Desktop Single Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300 shrink-0">
+        <button type="button" data-nav="home" onclick="showPage('home')" class="page-btn active hover:text-gold-300 transition py-1">Home</button>
+        <button type="button" data-nav="residential" onclick="showPage('residential')" class="page-btn hover:text-gold-300 transition py-1">Residential</button>
+        <button type="button" data-nav="services" onclick="showPage('services')" class="page-btn hover:text-gold-300 transition py-1">Services</button>
+        <button type="button" data-nav="all-real-estate" onclick="showPage('all-real-estate')" class="page-btn hover:text-gold-300 transition py-1">All Real Estate</button>
+        <button type="button" data-nav="contact" onclick="showPage('contact')" class="page-btn hover:text-gold-300 transition py-1">Contact Us</button>
+      </nav>
+    </div>
+
+    <!-- Mobile Single Nav Bar -->
+    <div class="md:hidden border-t border-white/10 bg-charcoal px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto text-xs">
+      <button type="button" data-nav="home" onclick="showPage('home')" class="page-btn active min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface text-gray-200 whitespace-nowrap shrink-0">Home</button>
+      <button type="button" data-nav="residential" onclick="showPage('residential')" class="page-btn min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface text-gray-200 whitespace-nowrap shrink-0">Residential</button>
+      <button type="button" data-nav="services" onclick="showPage('services')" class="page-btn min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface text-gray-200 whitespace-nowrap shrink-0">Services</button>
+      <button type="button" data-nav="all-real-estate" onclick="showPage('all-real-estate')" class="page-btn min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface text-gray-200 whitespace-nowrap shrink-0">All Real Estate</button>
+      <button type="button" data-nav="contact" onclick="showPage('contact')" class="page-btn min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface text-gray-200 whitespace-nowrap shrink-0">Contact Us</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section space-y-7 sm:space-y-10">
+      <div class="bg-charcoal border gold-border rounded-2xl sm:rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 p-5 sm:p-10 space-y-4 sm:space-y-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">K.K. Real-Estate</p>
+          <h1 class="font-display text-2xl sm:text-5xl font-bold leading-tight text-white">
+            Residential &amp; <span class="gold-gradient-text">Real Estate</span>
+          </h1>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            Residential real estate services and complete real estate solutions—buying, selling, renting, leasing, plots, and advisory support.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-1">
+            <button type="button" onclick="showPage('residential')" class="min-h-[46px] px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-semibold text-sm hover:brightness-110 transition">
+              Residential
+            </button>
+            <button type="button" onclick="showPage('services')" class="min-h-[46px] px-5 py-3 rounded-xl bg-surface border border-gold-400/40 text-gold-300 text-sm font-medium hover:bg-obsidian transition">
+              Services
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-6 h-56 sm:h-96">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+               alt="Modern Residential Home" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <button type="button" onclick="showPage('residential')" class="text-left bg-charcoal border gold-border rounded-2xl overflow-hidden hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
+               alt="Residential Home" class="w-full h-48 sm:h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-white">Residential</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Flats, apartments, row-houses, bungalows, and family homes.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="showPage('services')" class="text-left bg-charcoal border gold-border rounded-2xl overflow-hidden hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+               alt="Real Estate Services" class="w-full h-48 sm:h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-white">Services</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Buying, selling, renting, leasing, land &amp; advisory support.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="showPage('all-real-estate')" class="text-left bg-charcoal border gold-border rounded-2xl overflow-hidden hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+               alt="All Real Estate Properties" class="w-full h-48 sm:h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-white">All Real Estate</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Land, row-house, bungalow, flat, and shop options.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: RESIDENTIAL -->
+    <section id="page-residential" class="page-section hidden space-y-6 sm:space-y-8">
+      <div class="border-b gold-border pb-4 sm:pb-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Residential Real Estate</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Residential</h1>
+        <p class="text-sm sm:text-base text-gray-300 mt-2">
+          Buying, selling, and renting/leasing flats, apartments, row-houses, bungalows, and family homes tailored to budget, area, and lifestyle.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <article class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+               alt="Residential Bungalow" class="w-full h-48 sm:h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-white">Bungalows</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Independent residential living with privacy, space, and family comfort.</p>
+          </div>
+        </article>
+
+        <article class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
+               alt="Residential Row-House" class="w-full h-48 sm:h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-white">Row-Houses</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Community-oriented residential homes suited for everyday family living.</p>
+          </div>
+        </article>
+
+        <article class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+               alt="Residential Flat" class="w-full h-48 sm:h-52 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-white">Flats &amp; Apartments</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Residential apartments available for purchase, sale, or rental/leasing.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SERVICES -->
+    <section id="page-services" class="page-section hidden space-y-6 sm:space-y-8">
+      <div class="border-b gold-border pb-4 sm:pb-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Real Estate Services</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Our Services</h1>
+        <p class="text-sm sm:text-base text-gray-300 mt-2">
+          Complete real estate services covering residential, commercial, land &amp; plots, rent &amp; lease, buying &amp; selling support, and advisory coordination.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+               alt="Residential Real Estate" class="w-full h-44 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-gold-300">Residential Real Estate</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">
+              Buying, selling, and renting/leasing flats, apartments, row-houses, bungalows, and family homes.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+               alt="Commercial Real Estate" class="w-full h-44 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-gold-300">Commercial Real Estate</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">
+              Buying, selling, leasing, or renting shops, showrooms, offices, and commercial spaces.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+               alt="Land and Plots" class="w-full h-44 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-gold-300">Land &amp; Plots</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">
+              Residential plots, commercial land, and development or investment land parcels.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+               alt="Rent and Lease Assistance" class="w-full h-44 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-gold-300">Rent &amp; Lease Assistance</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">
+              Matching tenants with owners, coordinating rental/lease terms, and supporting renewals or move-ins.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
+               alt="Property Buying and Selling Support" class="w-full h-44 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-gold-300">Buying &amp; Selling Support</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">
+              Finding options for buyers, positioning properties for sellers, and coordinating visits and discussions.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+               alt="Advisory and Documentation Coordination" class="w-full h-44 object-cover" />
+          <div class="p-4 sm:p-5">
+            <h2 class="font-semibold text-base sm:text-lg text-gold-300">Advisory &amp; Coordination</h2>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">
+              General market guidance, pricing discussions, and coordinating paperwork, registration, or legal/loan steps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ALL REAL ESTATE -->
+    <section id="page-all-real-estate" class="page-section hidden space-y-6 sm:space-y-8">
+      <div class="border-b gold-border pb-4 sm:pb-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Complete Coverage</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">All Real Estate</h1>
+        <p class="text-sm sm:text-base text-gray-300 mt-2">
+          Residential and commercial real estate options including Land, Row-House, Bungalow, Flat, and Shop.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
+               alt="Land" class="w-full h-44 object-cover" />
+          <div class="p-4">
+            <h2 class="font-semibold text-base text-white">Land</h2>
+            <p class="text-xs text-gray-400 mt-1">Residential &amp; commercial plots.</p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
+               alt="Row-House" class="w-full h-44 object-cover" />
+          <div class="p-4">
+            <h2 class="font-semibold text-base text-white">Row-House</h2>
+            <p class="text-xs text-gray-400 mt-1">Residential row-house homes.</p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+               alt="Bungalow" class="w-full h-44 object-cover" />
+          <div class="p-4">
+            <h2 class="font-semibold text-base text-white">Bungalow</h2>
+            <p class="text-xs text-gray-400 mt-1">Independent bungalows.</p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+               alt="Flat" class="w-full h-44 object-cover" />
+          <div class="p-4">
+            <h2 class="font-semibold text-base text-white">Flat</h2>
+            <p class="text-xs text-gray-400 mt-1">Residential apartments.</p>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border gold-border rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+               alt="Shop" class="w-full h-44 object-cover" />
+          <div class="p-4">
+            <h2 class="font-semibold text-base text-white">Shop</h2>
+            <p class="text-xs text-gray-400 mt-1">Commercial shops &amp; retail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT US -->
+    <section id="page-contact" class="page-section hidden space-y-6 sm:space-y-8">
+      <div class="border-b gold-border pb-4 sm:pb-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Connect With Us</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Contact Us</h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div class="lg:col-span-6 bg-charcoal border gold-border rounded-2xl p-5 sm:p-8 space-y-6">
+          <div class="space-y-4 text-sm sm:text-base">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Address</span>
+              <p class="text-white mt-1 leading-relaxed">
+                G-16, 9 Square, Honey Park Road,<br />
+                Opp. Sarita Dairy, Adajan,<br />
+                Surat - 395 009
+              </p>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 space-y-3">
+              <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Mobile Numbers (Tap to Call, Save Contact, or WhatsApp)</span>
+
+              <!-- Number 1: 9898685968 -->
+              <div class="bg-surface/90 border border-white/10 rounded-xl p-3.5 space-y-2.5">
+                <a href="tel:+919898685968" class="text-white font-bold text-base sm:text-lg hover:text-gold-300 block">
+                  +91 9898685968
+                </a>
+                <div class="grid grid-cols-3 gap-2">
+                  <a href="tel:+919898685968"
+                     class="min-h-[42px] flex items-center justify-center rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian text-xs font-bold hover:brightness-110 transition">
+                    Call Now
+                  </a>
+                  <button type="button" onclick="saveContactVCard('K.K. Real-Estate (9898685968)', '+919898685968')"
+                          class="min-h-[42px] flex items-center justify-center rounded-lg bg-obsidian border border-gold-400/50 text-gold-300 text-xs font-semibold hover:bg-charcoal transition">
+                    Save Contact
+                  </button>
+                  <a href="https://wa.me/919898685968?text=Hello%20K.K.%20Real-Estate%2C%20I%20would%20like%20to%20connect."
+                     target="_blank" rel="noopener noreferrer"
+                     class="min-h-[42px] flex items-center justify-center rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <!-- Number 2: 9662140043 -->
+              <div class="bg-surface/90 border border-white/10 rounded-xl p-3.5 space-y-2.5">
+                <a href="tel:+919662140043" class="text-white font-bold text-base sm:text-lg hover:text-gold-300 block">
+                  +91 9662140043
+                </a>
+                <div class="grid grid-cols-3 gap-2">
+                  <a href="tel:+919662140043"
+                     class="min-h-[42px] flex items-center justify-center rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian text-xs font-bold hover:brightness-110 transition">
+                    Call Now
+                  </a>
+                  <button type="button" onclick="saveContactVCard('K.K. Real-Estate (9662140043)', '+919662140043')"
+                          class="min-h-[42px] flex items-center justify-center rounded-lg bg-obsidian border border-gold-400/50 text-gold-300 text-xs font-semibold hover:bg-charcoal transition">
+                    Save Contact
+                  </button>
+                  <a href="https://wa.me/919662140043?text=Hello%20K.K.%20Real-Estate%2C%20I%20would%20like%20to%20connect."
+                     target="_blank" rel="noopener noreferrer"
+                     class="min-h-[42px] flex items-center justify-center rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-4">
+              <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Email</span>
+              <a href="mailto:ankursurati1988@gmail.com" class="text-white font-semibold hover:text-gold-300 mt-1 inline-block break-all">
+                ankursurati1988@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Location QR Code Box -->
+          <div class="border-t border-white/10 pt-6 flex flex-col items-center text-center space-y-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Location QR Code</span>
+            <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-lg">
+              <div id="qrcode"></div>
+            </div>
+            <p class="text-xs text-gray-300 max-w-sm">
+              Encoded Location: <span class="text-gold-300 font-medium">G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan, Surat - 395 009</span>
+            </p>
+
+            <div class="w-full pt-2 space-y-2 text-left">
+              <label for="qrLocationInput" class="block text-[11px] uppercase tracking-wider text-gray-400">
+                QR Location Link
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="qrLocationInput" type="url"
+                       value="https://www.google.com/maps/search/?api=1&query=G-16%2C+9+Square%2C+Honey+Park+Road%2C+Opp.+Sarita+Dairy%2C+Adajan%2C+Surat+-+395+009"
+                       class="flex-1 min-h-[42px] bg-surface border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400" />
+                <button type="button" onclick="updateQRCode()"
+                        class="min-h-[42px] px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-semibold hover:bg-gold-500/30 transition shrink-0">
+                  Update QR
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2.5 pt-2 w-full">
+              <button type="button" onclick="downloadQR()"
+                      class="min-h-[42px] flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-semibold text-xs sm:text-sm hover:brightness-110 transition">
+                Download QR
+              </button>
+              <a id="mapsLink"
+                 href="https://www.google.com/maps/search/?api=1&query=G-16%2C+9+Square%2C+Honey+Park+Road%2C+Opp.+Sarita+Dairy%2C+Adajan%2C+Surat+-+395+009"
+                 target="_blank" rel="noopener noreferrer"
+                 class="min-h-[42px] flex-1 sm:flex-initial flex items-center justify-center px-4 py-2 rounded-lg bg-surface border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-medium hover:bg-obsidian transition">
+                Open Map
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Form -->
+        <div class="lg:col-span-6 bg-charcoal border gold-border rounded-2xl p-5 sm:p-8">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5">Send a Message</h2>
+          <p class="text-xs sm:text-sm text-gray-400 mb-5">
+            Send your inquiry via WhatsApp or Email.
+          </p>
+
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Your Name</label>
+              <input id="uName" type="text" required placeholder="Enter your name"
+                     class="w-full min-h-[46px] bg-surface border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Mobile Number</label>
+              <input id="uPhone" type="tel" required placeholder="Enter mobile number"
+                     class="w-full min-h-[46px] bg-surface border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Service Needed</label>
+              <select id="uService" class="w-full min-h-[46px] bg-surface border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                <option value="Residential Real Estate">Residential Real Estate</option>
+                <option value="Commercial Real Estate">Commercial Real Estate</option>
+                <option value="Land &amp; Plots">Land &amp; Plots</option>
+                <option value="Rent &amp; Lease Assistance">Rent &amp; Lease Assistance</option>
+                <option value="Buying &amp; Selling Support">Buying &amp; Selling Support</option>
+                <option value="Advisory &amp; Coordination">Advisory &amp; Coordination</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Message</label>
+              <textarea id="uMsg" rows="3" placeholder="Share your requirement..."
+                        class="w-full bg-surface border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button type="button" onclick="sendViaWhatsApp()"
+                      class="min-h-[46px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+                Send via WhatsApp
+              </button>
+              <button type="submit"
+                      class="min-h-[46px] px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-semibold text-sm hover:brightness-110 transition">
+                Send via Email
+              </button>
+            </div>
+            <p id="uStatus" class="text-xs text-gold-300"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-charcoal border-t gold-border py-5 px-4 text-center text-xs text-gray-400 leading-relaxed">
+    <p>
+      <strong class="font-display text-gold-300">K.K. REAL-ESTATE</strong> •
+      G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan, Surat - 395 009 •
+      9898685968 / 9662140043 • ankursurati1988@gmail.com
+    </p>
+  </footer>
+
+  <script>
+    const DEFAULT_LOCATION_URL =
+      "https://www.google.com/maps/search/?api=1&query=G-16%2C+9+Square%2C+Honey+Park+Road%2C+Opp.+Sarita+Dairy%2C+Adajan%2C+Surat+-+395+009";
+
+    let qrInstance = null;
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== 'page-' + pageId);
+      });
+
+      document.querySelectorAll('.page-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQR(url) {
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+
+      if (typeof QRCode === 'undefined') {
+        container.textContent = 'QR library failed to load.';
+        return;
+      }
+
+      qrInstance = new QRCode(container, {
+        text: url,
+        width: 176,
+        height: 176,
+        colorDark: '#0b0b0d',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M,
+      });
+    }
+
+    function updateQRCode() {
+      const input = document.getElementById('qrLocationInput');
+      const mapsLink = document.getElementById('mapsLink');
+      const raw = (input.value || '').trim();
+      const targetUrl = raw || DEFAULT_LOCATION_URL;
+
+      input.value = targetUrl;
+      mapsLink.href = targetUrl;
+      renderQR(targetUrl);
+    }
+
+    function downloadQR() {
+      const container = document.getElementById('qrcode');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      let dataUrl = '';
+
+      if (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+
+      if (!dataUrl) return;
+
+      const link = document.createElement('a');
+      link.download = 'kk-real-estate-location-qr.png';
+      link.href = dataUrl;
+      link.click();
+    }
+
+    function saveContactVCard(fullName, phone) {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${fullName}`,
+        `ORG:K.K. REAL-ESTATE`,
+        `TEL;TYPE=CELL,VOICE:${phone}`,
+        'EMAIL;TYPE=INTERNET:ankursurati1988@gmail.com',
+        'ADR;TYPE=WORK:;;G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan;Surat;Gujarat;395009;India',
+        'END:VCARD',
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${fullName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.vcf`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildInquiryText() {
+      const name = (document.getElementById('uName').value || '').trim();
+      const phone = (document.getElementById('uPhone').value || '').trim();
+      const service = document.getElementById('uService').value;
+      const msg = (document.getElementById('uMsg').value || '').trim();
+
+      return [
+        'Hello K.K. Real-Estate,',
+        name ? `Name: ${name}` : '',
+        phone ? `Mobile: ${phone}` : '',
+        `Service Needed: ${service}`,
+        msg ? `Message: ${msg}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    function sendViaWhatsApp() {
+      const name = (document.getElementById('uName').value || '').trim();
+      const phone = (document.getElementById('uPhone').value || '').trim();
+      const status = document.getElementById('uStatus');
+
+      if (!name || !phone) {
+        status.textContent = 'Please enter your name and mobile number first.';
+        return;
+      }
+
+      const text = encodeURIComponent(buildInquiryText());
+      window.open(`https://wa.me/919898685968?text=${text}`, '_blank', 'noopener,noreferrer');
+      status.textContent = 'Opening WhatsApp inquiry...';
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = (document.getElementById('uName').value || '').trim();
+      const phone = (document.getElementById('uPhone').value || '').trim();
+      const service = document.getElementById('uService').value;
+      const status = document.getElementById('uStatus');
+
+      if (!name || !phone) {
+        status.textContent = 'Please enter your name and mobile number.';
+        return;
+      }
+
+      const subject = encodeURIComponent(`Inquiry: ${service} — ${name}`);
+      const body = encodeURIComponent(buildInquiryText());
+      window.location.href = `mailto:ankursurati1988@gmail.com?subject=${subject}&body=${body}`;
+      status.textContent = 'Opening your email client...';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQR(DEFAULT_LOCATION_URL);
+    });
+  </script>
+</body>
+</html>
