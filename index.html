@@ -68,7 +68,7 @@
   <div class="bg-charcoal border-b gold-border text-[11px] sm:text-xs text-gold-300/90 py-2 px-3 sm:px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1.5">
       <span>Shree Ganeshay Namah</span>
-      <span class="hidden lg:inline text-gray-400">G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan, Surat - 395 009</span>
+      <span class="hidden lg:inline text-gray-400">G-16, 9 Square, Honey Park Area, Pankaj Nagar, Surat, Gujarat 395009</span>
       <span>Jay Modheshvari Maa</span>
     </div>
   </div>
@@ -367,9 +367,9 @@
             <div>
               <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Address</span>
               <p class="text-white mt-1 leading-relaxed">
-                G-16, 9 Square, Honey Park Road,<br />
-                Opp. Sarita Dairy, Adajan,<br />
-                Surat - 395 009
+                G-16, 9 Square, Honey Park Area,<br />
+                Pankaj Nagar, Surat,<br />
+                Gujarat 395009
               </p>
             </div>
 
@@ -432,11 +432,11 @@
           <!-- Location QR Code Box -->
           <div class="border-t border-white/10 pt-6 flex flex-col items-center text-center space-y-3">
             <span class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Location QR Code</span>
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-lg">
-              <div id="qrcode"></div>
+            <div class="bg-white p-4 rounded-2xl shadow-lg">
+              <div id="qrcode" class="flex items-center justify-center"></div>
             </div>
             <p class="text-xs text-gray-300 max-w-sm">
-              Encoded Location: <span class="text-gold-300 font-medium">G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan, Surat - 395 009</span>
+              Encoded Location: <span class="text-gold-300 font-medium">9 Square, Honey Park Area, Pankaj Nagar, Surat, Gujarat 395009</span>
             </p>
 
             <div class="w-full pt-2 space-y-2 text-left">
@@ -444,8 +444,8 @@
                 QR Location Link
               </label>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input id="qrLocationInput" type="url"
-                       value="https://www.google.com/maps/search/?api=1&query=G-16%2C+9+Square%2C+Honey+Park+Road%2C+Opp.+Sarita+Dairy%2C+Adajan%2C+Surat+-+395+009"
+                <input id="qrLocationInput" type="text"
+                       value="https://maps.google.com/?q=9+Square,+Honey+Park+Area,+Pankaj+Nagar,+Surat,+Gujarat+395009"
                        class="flex-1 min-h-[42px] bg-surface border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400" />
                 <button type="button" onclick="updateQRCode()"
                         class="min-h-[42px] px-4 py-2 rounded-lg bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-semibold hover:bg-gold-500/30 transition shrink-0">
@@ -460,7 +460,7 @@
                 Download QR
               </button>
               <a id="mapsLink"
-                 href="https://www.google.com/maps/search/?api=1&query=G-16%2C+9+Square%2C+Honey+Park+Road%2C+Opp.+Sarita+Dairy%2C+Adajan%2C+Surat+-+395+009"
+                 href="https://maps.google.com/?q=9+Square,+Honey+Park+Area,+Pankaj+Nagar,+Surat,+Gujarat+395009"
                  target="_blank" rel="noopener noreferrer"
                  class="min-h-[42px] flex-1 sm:flex-initial flex items-center justify-center px-4 py-2 rounded-lg bg-surface border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-medium hover:bg-obsidian transition">
                 Open Map
@@ -524,16 +524,33 @@
   <footer class="bg-charcoal border-t gold-border py-5 px-4 text-center text-xs text-gray-400 leading-relaxed">
     <p>
       <strong class="font-display text-gold-300">K.K. REAL-ESTATE</strong> •
-      G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan, Surat - 395 009 •
+      G-16, 9 Square, Honey Park Area, Pankaj Nagar, Surat, Gujarat 395009 •
       9898685968 / 9662140043 • ankursurati1988@gmail.com
     </p>
   </footer>
 
   <script>
     const DEFAULT_LOCATION_URL =
-      "https://www.google.com/maps/search/?api=1&query=G-16%2C+9+Square%2C+Honey+Park+Road%2C+Opp.+Sarita+Dairy%2C+Adajan%2C+Surat+-+395+009";
+      "https://maps.google.com/?q=9+Square,+Honey+Park+Area,+Pankaj+Nagar,+Surat,+Gujarat+395009";
 
+    let currentQrUrl = DEFAULT_LOCATION_URL;
     let qrInstance = null;
+
+    function normalizeMapInput(rawValue) {
+      const val = (rawValue || '').trim();
+      if (!val) return DEFAULT_LOCATION_URL;
+
+      const coordMatch = val.match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+      if (coordMatch) {
+        return `https://maps.google.com/?q=${coordMatch[1]},${coordMatch[2]}`;
+      }
+
+      if (/^https?:\/\//i.test(val)) {
+        return val;
+      }
+
+      return `https://maps.google.com/?q=${encodeURIComponent(val)}`;
+    }
 
     function showPage(pageId) {
       document.querySelectorAll('.page-section').forEach((sec) => {
@@ -544,11 +561,16 @@
         btn.classList.toggle('active', btn.dataset.nav === pageId);
       });
 
+      if (pageId === 'contact') {
+        requestAnimationFrame(() => renderQR(currentQrUrl));
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderQR(url) {
       const container = document.getElementById('qrcode');
+      if (!container) return;
       container.innerHTML = '';
 
       if (typeof QRCode === 'undefined') {
@@ -558,8 +580,8 @@
 
       qrInstance = new QRCode(container, {
         text: url,
-        width: 176,
-        height: 176,
+        width: 200,
+        height: 200,
         colorDark: '#0b0b0d',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.M,
@@ -569,9 +591,9 @@
     function updateQRCode() {
       const input = document.getElementById('qrLocationInput');
       const mapsLink = document.getElementById('mapsLink');
-      const raw = (input.value || '').trim();
-      const targetUrl = raw || DEFAULT_LOCATION_URL;
+      const targetUrl = normalizeMapInput(input.value);
 
+      currentQrUrl = targetUrl;
       input.value = targetUrl;
       mapsLink.href = targetUrl;
       renderQR(targetUrl);
@@ -605,7 +627,7 @@
         `ORG:K.K. REAL-ESTATE`,
         `TEL;TYPE=CELL,VOICE:${phone}`,
         'EMAIL;TYPE=INTERNET:ankursurati1988@gmail.com',
-        'ADR;TYPE=WORK:;;G-16, 9 Square, Honey Park Road, Opp. Sarita Dairy, Adajan;Surat;Gujarat;395009;India',
+        'ADR;TYPE=WORK:;;G-16, 9 Square, Honey Park Area, Pankaj Nagar;Surat;Gujarat;395009;India',
         'END:VCARD',
       ].join('\r\n');
 
@@ -669,6 +691,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('qrLocationInput');
+      const mapsLink = document.getElementById('mapsLink');
+      if (input) input.value = DEFAULT_LOCATION_URL;
+      if (mapsLink) mapsLink.href = DEFAULT_LOCATION_URL;
       renderQR(DEFAULT_LOCATION_URL);
     });
   </script>
